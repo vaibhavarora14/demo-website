@@ -1,5 +1,5 @@
-import { useState, useCallback } from 'react';
 import { AlertCircle } from 'lucide-react';
+import { useCallback, useState } from 'react';
 import useEmailSignup from '../hooks/useEmailSignup';
 import { Button } from './ui/button';
 
@@ -99,7 +99,7 @@ const EmailSignupForm = ({ onSuccessChange }: EmailSignupFormProps) => {
                   }
                 }}
                 placeholder="First name"
-                className="min-w-0 flex-1 rounded-lg border border-gray-600 bg-green px-3 py-2 text-left font-main text-white placeholder-gray-300 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                className="min-w-0 flex-1 rounded-lg border border-gray-600 bg-green px-3 py-2 text-left font-main text-white placeholder-gray-300 focus-visible:border-blue-500 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blue-500"
                 disabled={isSubmitting}
               />
               <input
@@ -112,7 +112,7 @@ const EmailSignupForm = ({ onSuccessChange }: EmailSignupFormProps) => {
                   }
                 }}
                 placeholder="Last name"
-                className="min-w-0 flex-1 rounded-lg border border-gray-600 bg-green px-3 py-2 text-left font-main text-white placeholder-gray-300 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                className="min-w-0 flex-1 rounded-lg border border-gray-600 bg-green px-3 py-2 text-left font-main text-white placeholder-gray-300 focus-visible:border-blue-500 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blue-500"
                 disabled={isSubmitting}
               />
             </div>
@@ -127,7 +127,7 @@ const EmailSignupForm = ({ onSuccessChange }: EmailSignupFormProps) => {
                 }
               }}
               placeholder="Email"
-              className="w-full rounded-lg border border-gray-600 bg-green px-3 py-2 text-left font-main text-white placeholder-gray-300 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+              className="w-full rounded-lg border border-gray-600 bg-green px-3 py-2 text-left font-main text-white placeholder-gray-300 focus-visible:border-blue-500 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blue-500"
               disabled={isSubmitting}
             />
 
@@ -136,7 +136,7 @@ const EmailSignupForm = ({ onSuccessChange }: EmailSignupFormProps) => {
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Why do you want to use Rivet? (optional, but helps us prioritize)"
               rows={3}
-              className="w-full resize-none rounded-lg border border-gray-600 bg-green px-3 py-2 text-left font-main text-white placeholder-gray-300 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+              className="w-full resize-none rounded-lg border border-gray-600 bg-green px-3 py-2 text-left font-main text-white placeholder-gray-300 focus-visible:border-blue-500 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-blue-500"
               disabled={isSubmitting}
             />
 

@@ -1,10 +1,10 @@
-import { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
-import NavBar from './components/NavBar';
-import Footer from './components/Footer';
-import FadeInText from './components/FadeInText';
-import WorkflowPanels from './components/WorkflowPanels';
+import { useEffect, useState } from 'react';
 import DownloadButton from './components/DownloadButton';
+import FadeInText from './components/FadeInText';
+import Footer from './components/Footer';
+import NavBar from './components/NavBar';
+import WorkflowPanels from './components/WorkflowPanels';
 
 const WAVE_FRAMES = [
   [
@@ -54,8 +54,8 @@ const CodePanel = () => {
   }, []);
 
   return (
-    <div className="-mx-4 flex min-h-[24rem] w-screen flex-col items-start justify-center gap-6 bg-green py-8 text-left font-main text-[#FEFFF3] sm:-mx-8 sm:h-96 sm:flex-row sm:items-center sm:gap-0 md:-mx-16 lg:-mx-32 xl:-mx-60">
-      <div className="flex max-w-lg flex-col justify-center gap-4 px-8 sm:gap-6">
+    <div className="glass-panel mx-auto flex w-full max-w-7xl flex-col items-start justify-center gap-6 overflow-hidden py-12 text-left sm:h-[28rem] sm:flex-row sm:items-center sm:gap-0 sm:py-24">
+      <div className="flex flex-col justify-center gap-4 px-8 text-foreground sm:w-1/2 sm:gap-6">
         <span className="type-heading-3 md:text-2xl lg:text-3xl">
           Rivet is a bridge to your codebase.
         </span>
@@ -64,8 +64,8 @@ const CodePanel = () => {
           you&apos;re done.
         </span>
       </div>
-      <div className="flex flex-col justify-center overflow-x-auto px-8 sm:overflow-x-visible">
-        <pre className="font-mono text-[0.6rem] leading-tight text-[#FEFFF3] sm:text-xs">
+      <div className="flex flex-col justify-center overflow-x-auto px-8 sm:w-1/2 sm:overflow-x-visible">
+        <pre className="font-mono text-[0.6rem] leading-tight text-foreground sm:text-xs text-center">
           {`        |\\      /|      |\\      /|
         | \\    / |      | \\    / |
         |  \\  /  |      |  \\  /  |
@@ -86,6 +86,11 @@ ${WAVE_FRAMES[waveFrame][2]}`}
 
 const App = () => {
   const [isHovering, setIsHovering] = useState(false);
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    setMousePosition({ x: e.clientX, y: e.clientY });
+  };
 
   const renderDownloadPanel = () => {
     return (
@@ -178,17 +183,47 @@ const App = () => {
     );
   };
   return (
-    <div className="flex min-h-screen flex-col gap-12 bg-[#FEFFF3] px-4 sm:px-8 md:px-16 lg:px-32 xl:px-60">
-      <NavBar />
-      <div className="flex w-full items-start justify-start sm:items-center sm:justify-center">
-        {renderHeroText()}
-      </div>
+    <div 
+      className="relative min-h-screen overflow-hidden bg-[#FEFFF3]"
+      onMouseMove={handleMouseMove}
+    >
+      {/* Global Cursor Spotlight */}
+      <motion.div
+        className="pointer-events-none fixed inset-0 z-50 mix-blend-overlay transition-opacity duration-300"
+        animate={{
+          background: `radial-gradient(600px circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(255,255,255,0.7), transparent 40%)`
+        }}
+        transition={{ type: "tween", ease: "backOut", duration: 0.1 }}
+      />
 
-      <WorkflowPanels />
-      <CodePanel />
-      {renderDownloadPanel()}
-      <div className="pb-24 sm:pb-0">
-        <Footer />
+      {/* Fluid animated backgrounds */}
+      <div className="glass-orb orb-1" />
+      <div className="glass-orb orb-2" />
+      <div className="glass-orb orb-3" />
+
+      {/* Main Content Container with floating panels */}
+      <div className="relative mx-auto flex w-full max-w-7xl flex-col px-4 py-8 sm:px-8 lg:px-12">
+        <NavBar />
+        
+        <div className="glass-panel relative z-10 mt-8 flex w-full flex-col px-6 pt-12 pb-28 sm:px-12 sm:pt-24 sm:pb-48">
+          {renderHeroText()}
+        </div>
+
+        <div className="relative z-20 -mt-16 flex flex-col sm:-mt-24 xl:-mt-32">
+          <WorkflowPanels />
+        </div>
+        
+        <div className="relative z-30 -mt-16 sm:-mt-24 xl:-mt-32">
+          <CodePanel />
+        </div>
+        
+        <div className="relative z-40 mt-12 sm:mt-16 xl:mt-24">
+          {renderDownloadPanel()}
+        </div>
+        
+        <div className="relative z-50 pb-24 sm:pb-0 pt-12">
+          <Footer />
+        </div>
       </div>
 
       {/* Mobile sticky button */}
